@@ -1,0 +1,30 @@
+{
+  "platform": "linux",
+  "arch": "x64",
+  "node": "v20.20.2",
+  "method": "2 warm-ups; 7 import / 31 plot measured runs; median; synthetic data; host only",
+  "results": [
+    {
+      "samples": 10000,
+      "jsonBytes": 825382,
+      "legacyDoubleValidationMedianMs": 58.85,
+      "preparedSingleValidationMedianMs": 34.14,
+      "legacyPlotSelectionMedianMs": 0.14,
+      "boundedPlotSelectionMedianMs": 0.02,
+      "oldPlotSourceVisitsPerRender": 10000,
+      "newPlotSourceVisitsOnStreamChange": 80,
+      "plottedDots": 80
+    },
+    {
+      "samples": 100000,
+      "jsonBytes": 8349663,
+      "legacyDoubleValidationMedianMs": 649.67,
+      "preparedSingleValidationMedianMs": 379.33,
+      "legacyPlotSelectionMedianMs": 1.49,
+      "boundedPlotSelectionMedianMs": 0.01,
+      "oldPlotSourceVisitsPerRender": 100000,
+      "newPlotSourceVisitsOnStreamChange": 80,
+      "plottedDots": 80
+    }
+  ]
+}

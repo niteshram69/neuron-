@@ -1,0 +1,26 @@
+{
+  "expo": {
+    "name": "Neuron",
+    "slug": "neuron",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "android": {
+      "package": "com.neuron.fitness",
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "FOREGROUND_SERVICE",
+        "FOREGROUND_SERVICE_LOCATION",
+        "POST_NOTIFICATIONS"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Neuron uses your location to calculate a route, distance, and pace during a workout."
+        }
+      ]
+    ]
+  }
+}

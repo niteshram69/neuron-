@@ -1,0 +1,41 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- This experimental flavor can eventually import exercise-session metadata.
+       The standalone flavor does not merge this manifest. -->
+  <uses-permission android:name="android.permission.health.READ_EXERCISE" />
+
+  <!-- Make the Health Connect provider package visible. This flavor has the
+       client dependency; the standalone flavor has neither it nor this query. -->
+  <queries>
+    <package android:name="com.google.android.apps.healthdata" />
+  </queries>
+
+  <application>
+    <!-- Android 13 and lower Health Connect rationale entry point. -->
+    <activity
+        android:name=".healthimport.HealthImportRationaleActivity"
+        android:exported="true"
+        android:label="@string/health_import_rationale_title">
+      <intent-filter>
+        <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE" />
+      </intent-filter>
+    </activity>
+
+    <!-- Android 14+ permission-usage rationale entry point. -->
+    <activity-alias
+        android:name=".healthimport.ViewHealthImportPermissionUsage"
+        android:exported="true"
+        android:permission="android.permission.START_VIEW_PERMISSION_USAGE"
+        android:targetActivity=".healthimport.HealthImportRationaleActivity">
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW_PERMISSION_USAGE" />
+        <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
+      </intent-filter>
+    </activity-alias>
+
+    <!-- Internal only: it hosts the system Health Connect permission contract
+         after a visible Neuron screen explicitly requests it. -->
+    <activity
+        android:name=".healthimport.HealthImportPermissionActivity"
+        android:exported="false" />
+  </application>
+</manifest>

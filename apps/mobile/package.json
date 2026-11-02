@@ -1,0 +1,29 @@
+{
+  "name": "@neuron/mobile",
+  "version": "0.1.0",
+  "private": true,
+  "main": "expo/AppEntry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android --variant standaloneDebug",
+    "android:health-import": "expo run:android --variant healthImportDebug --app-id com.neuron.fitness.healthimport",
+    "typecheck": "tsc --noEmit",
+    "test:analytics": "node scripts/run-local-analytics-tests.mjs",
+    "export:android": "expo export --platform android"
+  },
+  "dependencies": {
+    "expo": "~57.0.27",
+    "expo-crypto": "~57.0.3",
+    "expo-file-system": "~57.0.7",
+    "expo-location": "~57.0.20",
+    "expo-sharing": "~57.0.22",
+    "expo-sqlite": "~57.0.4",
+    "expo-status-bar": "~57.0.1",
+    "react": "19.2.3",
+    "react-native": "0.86.3"
+  },
+  "devDependencies": {
+    "@types/react": "~19.2.2",
+    "typescript": "~6.0.3"
+  }
+}

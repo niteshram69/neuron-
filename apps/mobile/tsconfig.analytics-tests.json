@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": false,
+    "sourceMap": false,
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "target": "ES2022",
+    "rootDir": ".",
+    "types": []
+  },
+  "include": ["src/domain/local-analytics.ts", "src/domain/local-goals.ts", "src/domain/gpx-export.ts", "src/domain/route-privacy.ts", "src/domain/perceived-exertion.ts", "src/domain/structured-workouts.ts", "src/domain/training-calendar.ts", "src/domain/location-ownership.ts", "src/domain/local-route-sketch.ts", "src/domain/native-drain-decision.ts", "src/domain/native-pause-ledger.ts", "src/domain/native-resume-decision.ts", "src/domain/companion-sync-contract.ts", "src/data/serial-operation-gate.ts", "src/types/workout.ts", "tests/**/*.ts"]
+}

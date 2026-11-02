@@ -1,0 +1,128 @@
+name: Verify Neuron
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    name: FastAPI tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --upgrade pip
+      - run: python -m pip install -e '.[dev]'
+      - run: pytest
+
+  web:
+    name: Web production build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - run: npm ci
+      - run: npm run test:workspace
+      - run: npm run build
+
+  mobile:
+    name: Mobile type check
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:analytics
+
+  android-release:
+    name: Android standalone release verification
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/mobile/package-lock.json
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+      - run: npm ci
+      - name: Install the declared Android build SDK
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "ndk;27.1.12297006"
+      - name: Assemble the standalone release
+        working-directory: apps/mobile/android
+        env:
+          NODE_ENV: production
+        run: ./gradlew :app:assembleStandaloneRelease --no-daemon --console=plain
+      - name: Run standalone Android unit tests
+        working-directory: apps/mobile/android
+        run: ./gradlew :app:testStandaloneDebugUnitTest --no-daemon --console=plain
+      - name: Compile and test the isolated health-import groundwork
+        working-directory: apps/mobile/android
+        run: ./gradlew :app:compileHealthImportDebugKotlin :app:testHealthImportDebugUnitTest --no-daemon --console=plain
+      - name: Build and check the independent Wear OS application
+        working-directory: apps/mobile/android
+        run: ./gradlew :wear:testDebugUnitTest :wear:lintDebug :wear:assembleDebugAndroidTest :wear:assembleRelease --no-daemon --console=plain
+      - name: Verify the watch permission boundary
+        working-directory: apps/wear-os
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk_path="build/outputs/apk/release/wear-release-unsigned.apk"
+          test -f "$apk_path"
+          aapt_path="$ANDROID_HOME/build-tools/36.0.0/aapt"
+          "$aapt_path" dump permissions "$apk_path" | tee /tmp/neuron-watch-permissions.txt
+          if grep -Eq 'android\.permission\.(INTERNET|BODY_SENSORS_BACKGROUND|health\.READ_HEALTH_DATA_IN_BACKGROUND|READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE)' /tmp/neuron-watch-permissions.txt; then
+            echo "Watch release contains a network, passive-health, or broad storage permission." >&2
+            exit 1
+          fi
+          "$aapt_path" dump badging "$apk_path" | grep -F "uses-feature: name='android.hardware.type.watch'"
+      - name: Verify the packaged standalone permission boundary
+        working-directory: apps/mobile/android
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk_path="app/build/outputs/apk/standalone/release/app-standalone-release-unsigned.apk"
+          test -f "$apk_path"
+          aapt_path="$ANDROID_HOME/build-tools/36.0.0/aapt"
+          "$aapt_path" dump permissions "$apk_path" | tee /tmp/neuron-release-permissions.txt
+          if grep -Eq "android\.permission\.(INTERNET|READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE|SYSTEM_ALERT_WINDOW|RECEIVE_BOOT_COMPLETED|health\.)" /tmp/neuron-release-permissions.txt; then
+            echo "Standalone release contains a prohibited network, legacy, or health-data permission." >&2
+            exit 1
+          fi
+          "$aapt_path" dump xmltree "$apk_path" AndroidManifest.xml > /tmp/neuron-release-manifest.txt
+          if grep -Eqi "android\.permission\.health\.|com\.google\.android\.apps\.healthdata" /tmp/neuron-release-manifest.txt; then
+            echo "Standalone release contains a Health Connect manifest declaration." >&2
+            exit 1
+          fi

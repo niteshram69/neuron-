@@ -1,0 +1,15 @@
+.env
+.venv/
+__pycache__/
+*.py[cod]
+*.db
+*.egg-info/
+.pytest_cache/
+.coverage
+node_modules/
+.next/
+.expo/
+dist/
+coverage/
+.DS_Store
+apps/wear-os/build/

@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": false,
+    "sourceMap": false,
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "target": "ES2022",
+    "rootDir": ".",
+    "types": ["node"]
+  },
+  "include": ["src/lib/workspace.ts", "src/lib/neuron-api.ts", "src/lib/workspace.test.ts"]
+}

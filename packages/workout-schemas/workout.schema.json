@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://neuron.example/schemas/workout-v1.json",
+  "title": "Neuron Canonical Workout v1",
+  "$comment": "The structural fields, defaults, nullability, and bounds mirror backend.app.schemas.contracts.WorkoutInput. The API additionally enforces strictly increasing sample elapsed_seconds, sample elapsed_seconds <= duration_seconds, and moving_seconds + paused_duration_seconds <= duration_seconds; those arithmetic/cross-item rules are not expressible in portable JSON Schema.",
+  "$defs": {
+    "ActivityType": {
+      "enum": [
+        "running",
+        "walking",
+        "cycling",
+        "strength_training",
+        "other"
+      ],
+      "type": "string"
+    },
+    "WorkoutSampleInput": {
+      "additionalProperties": false,
+      "properties": {
+        "accuracy_meters": {
+          "anyOf": [
+            { "maximum": 10000, "minimum": 0, "type": "number" },
+            { "type": "null" }
+          ],
+          "default": null
+        },
+        "elapsed_seconds": {
+          "minimum": 0,
+          "type": "integer"
+        },
+        "heart_rate_bpm": {
+          "anyOf": [
+            { "maximum": 260, "minimum": 20, "type": "integer" },
+            { "type": "null" }
+          ],
+          "default": null
+        },
+        "is_gps_reacquisition": {
+          "default": false,
+          "description": "When true, this sample starts a new trusted GPS component; do not draw or measure a segment from the prior sample into it.",
+          "type": "boolean"
+        },
+        "latitude": {
+          "anyOf": [
+            { "maximum": 90, "minimum": -90, "type": "number" },
+            { "type": "null" }
+          ],
+          "default": null
+        },
+        "longitude": {
+          "anyOf": [
+            { "maximum": 180, "minimum": -180, "type": "number" },
+            { "type": "null" }
+          ],
+          "default": null
+        }
+      },
+      "required": ["elapsed_seconds"],
+      "allOf": [
+        {
+          "if": {
+            "properties": { "latitude": { "type": "number" } },
+            "required": ["latitude"]
+          },
+          "then": {
+            "properties": { "longitude": { "type": "number" } },
+            "required": ["longitude"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "longitude": { "type": "number" } },
+            "required": ["longitude"]
+          },
+          "then": {
+            "properties": { "latitude": { "type": "number" } },
+            "required": ["latitude"]
+          }
+        }
+      ],
+      "type": "object"
+    },
+    "WorkoutSource": {
+      "enum": [
+        "mobile",
+        "wear_os",
+        "zepp_os",
+        "health_connect",
+        "healthkit",
+        "provider_import"
+      ],
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "activity_type": { "$ref": "#/$defs/ActivityType" },
+    "device_id": { "format": "uuid", "type": "string" },
+    "distance_meters": {
+      "anyOf": [
+        { "maximum": 2000000, "minimum": 0, "type": "number" },
+        { "type": "null" }
+      ],
+      "default": null
+    },
+    "duration_seconds": {
+      "exclusiveMinimum": 0,
+      "maximum": 172800,
+      "type": "integer"
+    },
+    "metadata": {
+      "additionalProperties": {
+        "anyOf": [
+          { "type": "string" },
+          { "type": "integer" },
+          { "type": "number" },
+          { "type": "boolean" },
+          { "type": "null" }
+        ]
+      },
+      "type": "object"
+    },
+    "moving_seconds": {
+      "anyOf": [
+        { "maximum": 172800, "minimum": 0, "type": "integer" },
+        { "type": "null" }
+      ],
+      "default": null
+    },
+    "paused_duration_seconds": {
+      "anyOf": [
+        { "maximum": 172800, "minimum": 0, "type": "integer" },
+        { "type": "null" }
+      ],
+      "default": null
+    },
+    "samples": {
+      "items": { "$ref": "#/$defs/WorkoutSampleInput" },
+      "maxItems": 100000,
+      "type": "array"
+    },
+    "schema_version": {
+      "default": 1,
+      "maximum": 1,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "source": { "$ref": "#/$defs/WorkoutSource" },
+    "started_at": { "format": "date-time", "type": "string" },
+    "timezone": {
+      "default": "UTC",
+      "maxLength": 64,
+      "minLength": 1,
+      "type": "string"
+    },
+    "workout_id": { "format": "uuid", "type": "string" }
+  },
+  "required": [
+    "workout_id",
+    "device_id",
+    "source",
+    "activity_type",
+    "started_at",
+    "duration_seconds"
+  ],
+  "type": "object"
+}

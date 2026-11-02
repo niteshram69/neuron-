@@ -1,0 +1,10 @@
+{
+  "neuron-android-preview.apk": {
+    "bytes": 76543760,
+    "sha256": "5035cdb7265564e8c6f0c7b5040f75d29dba721128f3d40c30806f5005c7f65c"
+  },
+  "neuron-wearos-preview.apk": {
+    "bytes": 8490247,
+    "sha256": "4e56df76bb93eb108ba5b3e130c96674b9a30821e2e96a047acabb08d55bba91"
+  }
+}

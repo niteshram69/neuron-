@@ -1,0 +1,60 @@
+{
+  "format": "neuron.watch-archive",
+  "version": 1,
+  "source": {
+    "deviceId": "fixture-device-01",
+    "platform": "wear-os",
+    "appId": "com.neuron.fitness.preview"
+  },
+  "session": {
+    "id": "fixture-run-01",
+    "activity": "running",
+    "state": "completed",
+    "startedAtMs": 1762000000000,
+    "endedAtMs": 1762000060000,
+    "activeMillis": 30000,
+    "distanceMeters": 80,
+    "steps": 60,
+    "caloriesKcal": 6,
+    "elevationMeters": null,
+    "gpsEnabled": false
+  },
+  "streams": [
+    {
+      "metric": "heart_rate_bpm",
+      "unit": "bpm",
+      "samples": [
+        {
+          "atMs": 1762000001000,
+          "sourceTimeMs": 1000,
+          "value": 100,
+          "quality": "unclassified"
+        },
+        {
+          "atMs": 1762000000000,
+          "sourceTimeMs": 2000,
+          "value": 110,
+          "quality": "unclassified"
+        },
+        {
+          "atMs": 1762000003000,
+          "sourceTimeMs": 5000,
+          "value": 120,
+          "quality": "unclassified"
+        }
+      ]
+    },
+    {
+      "metric": "cadence_spm",
+      "unit": "steps/min",
+      "samples": [
+        {
+          "atMs": 1762000001000,
+          "sourceTimeMs": 1000,
+          "value": 120,
+          "quality": "unclassified"
+        }
+      ]
+    }
+  ]
+}

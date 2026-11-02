@@ -1,0 +1,4 @@
+<resources>
+  <string name="health_import_rationale_title">Optional Health Connect import</string>
+  <string name="health_import_rationale_body">Health Connect access is optional. Neuron requests exercise-session access only after you choose it from a visible screen. This experimental edition can inspect recent session previews, but it does not yet save, merge, upload, or analyze Health Connect records.</string>
+</resources>
