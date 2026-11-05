@@ -117,7 +117,7 @@ jobs:
           test -f "$apk_path"
           aapt_path="$ANDROID_HOME/build-tools/36.0.0/aapt"
           "$aapt_path" dump permissions "$apk_path" | tee /tmp/neuron-release-permissions.txt
-          if grep -Eq "android\.permission\.(INTERNET|READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE|SYSTEM_ALERT_WINDOW|RECEIVE_BOOT_COMPLETED|health\.)" /tmp/neuron-release-permissions.txt; then
+          if grep -Eq "android\.permission\.(INTERNET|ACCESS_NETWORK_STATE|WAKE_LOCK|READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE|SYSTEM_ALERT_WINDOW|RECEIVE_BOOT_COMPLETED|health\.)" /tmp/neuron-release-permissions.txt; then
             echo "Standalone release contains a prohibited network, legacy, or health-data permission." >&2
             exit 1
           fi

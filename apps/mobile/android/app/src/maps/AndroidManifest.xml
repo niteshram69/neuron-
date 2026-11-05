@@ -1,0 +1,12 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+  <!-- The optional maps edition loads Google Maps tiles over the network.
+       The standalone flavor does not merge this manifest. -->
+  <uses-permission android:name="android.permission.INTERNET" />
+
+  <application>
+    <!-- Injected from GOOGLE_MAPS_API_KEY at build time; never commit a key. -->
+    <meta-data
+        android:name="com.google.android.geo.API_KEY"
+        android:value="${googleMapsApiKey}" />
+  </application>
+</manifest>

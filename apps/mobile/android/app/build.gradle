@@ -31,7 +31,7 @@ react {
     /* Variants */
     // These are the development-client variants. They load JavaScript from Metro
     // while debugging; release variants embed the bundle in the APK.
-    debuggableVariants = ["standaloneDebug", "healthImportDebug"]
+    debuggableVariants = ["standaloneDebug", "healthImportDebug", "mapsDebug"]
 
     /* Bundling */
     //   A list containing the node command and its flags. Default is just 'node'.
@@ -74,6 +74,15 @@ def hasNeuronReleaseSigning = neuronReleaseStoreFile && neuronReleaseStorePasswo
 // Keep the Health Connect client pinned and reachable only from the optional
 // healthImport flavor. The standalone recorder must never resolve this graph.
 def healthConnectClientVersion = "1.1.0"
+// The Google Maps key is read only by the optional `maps` flavor. It comes from
+// a Gradle property, the GOOGLE_MAPS_API_KEY environment variable, or the
+// uncommitted android/local.properties file. Never commit a real key.
+def neuronLocalProperties = new Properties()
+def neuronLocalPropertiesFile = rootProject.file('local.properties')
+if (neuronLocalPropertiesFile.exists()) {
+    neuronLocalPropertiesFile.withInputStream { neuronLocalProperties.load(it) }
+}
+def googleMapsApiKey = findProperty('googleMapsApiKey') ?: System.getenv('GOOGLE_MAPS_API_KEY') ?: neuronLocalProperties.getProperty('GOOGLE_MAPS_API_KEY') ?: ''
 
 /**
  * The preferred build flavor of JavaScriptCore (JSC)
@@ -119,6 +128,15 @@ android {
             // Health Connect itself is only available on Android 9+ devices.
             // This does not raise the standalone recorder's Android 7 minimum.
             minSdkVersion 28
+        }
+        // Optional networked edition that draws a saved route on Google Maps.
+        // It has a distinct application id so its INTERNET permission can never
+        // be added to an installed standalone (offline) build.
+        maps {
+            dimension "healthDataMode"
+            applicationIdSuffix ".maps"
+            manifestPlaceholders = [googleMapsApiKey: googleMapsApiKey]
+            buildConfigField "boolean", "GOOGLE_MAPS_KEY_CONFIGURED", googleMapsApiKey ? "true" : "false"
         }
     }
     signingConfigs {

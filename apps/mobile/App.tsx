@@ -74,6 +74,7 @@ import {
 } from "./src/domain/local-challenges";
 import { locationBelongsToWorkout } from "./src/domain/location-ownership";
 import { calculateLocalRouteSketchSegments } from "./src/domain/local-route-sketch";
+import { WorkoutRouteMap } from "./src/components/WorkoutRouteMap";
 import {
   MAX_PERCEIVED_EXERTION,
   MIN_PERCEIVED_EXERTION,
@@ -750,6 +751,8 @@ function LocalWorkoutDetail({
         <Text style={styles.detailRouteText}>This is a shape drawn from route points stored on this phone. It has no map tiles, place data, or navigation.</Text>
       </View>
     </View>
+
+    <WorkoutRouteMap samples={workout.samples} />
 
     <View style={styles.gpxExportPanel}>
       <View style={styles.gpxExportCopy}><Text style={styles.gpxExportTitle}>PORTABLE GPX</Text><Text style={styles.gpxExportText}>Create a one-time copy of recorded GPS coordinates for a compatible app or file destination. Saved privacy zones are applied before sharing. It never adds elevation, heart rate, or inferred metrics.</Text></View>

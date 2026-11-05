@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+  <!-- The shared release manifest strips INTERNET to protect the standalone
+       recorder. The maps edition needs it for Google Maps tiles, so this
+       variant-specific manifest (higher merge priority) restores it here only. -->
+  <uses-permission android:name="android.permission.INTERNET" tools:node="replace" />
+</manifest>

@@ -50,6 +50,7 @@ try {
       "local-goals.test.js",
       "location-ownership.test.js",
       "local-route-sketch.test.js",
+      "route-map.test.js",
       "native-drain-decision.test.js",
       "native-pause-ledger.test.js",
       "native-resume-decision.test.js",
